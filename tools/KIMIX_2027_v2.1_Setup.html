@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none';connect-src 'none'">
+<title>KIMIX 2027 · 관리자 첫 설정</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7fc;color:#0d1835;font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;margin:0}main{max-width:950px;margin:0 auto;padding:40px 24px 80px}header{display:flex;gap:10px;align-items:center;letter-spacing:-.06em;font:bold 26px/1 Arial}header small{margin-left:auto;font:600 14px/1.5 system-ui;color:#1c4ae2;letter-spacing:0}header svg{width:35px;height:35px}h1{font-size:clamp(28px,5vw,44px);line-height:1.28;letter-spacing:-.055em;margin:44px 0 14px}h2{font-size:22px;letter-spacing:-.04em;line-height:1.4;margin:0 0 9px}section{margin-top:20px;border:1px solid #d9e3ef;border-radius:18px;background:#fff;padding:clamp(20px,4vw,36px)}p,li{color:#4c5b73;margin:7px 0}ol{padding-left:22px;margin:12px 0 0}strong{color:#1b356c}summary{cursor:pointer}label{display:grid;gap:6px;font-weight:620;min-width:0}input,textarea,button{font:inherit;letter-spacing:inherit;border-radius:9px;border:1px solid #c9d5e6;padding:11px 13px;width:100%;color:#0d1835;min-width:0;background:white}input:focus,textarea:focus,button:focus-visible{outline:3px solid #bacfff}textarea{font:14px/1.6 ui-monospace,monospace;word-break:break-all;resize:vertical}button{cursor:pointer;font-weight:650;width:auto}button.primary{background:#204df3;color:white;border-color:#204df3}button:hover{filter:brightness(.95)}button:disabled{opacity:.48;cursor:default}form{margin-top:22px;display:grid;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}#note{font-weight:600;color:#184aca}#note.bad{color:#a22137}code{overflow-wrap:anywhere;background:#ecf2ff;padding:3px 6px;border-radius:5px;color:#1748be;font-size:.95em}pre{padding:16px 20px;margin-bottom:0;color:white;background:#152449;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8}.tip{margin-top:20px;font-size:.94rem}#names{margin:18px 0 10px}#names button{font-size:14px;padding:6px 10px;margin:2px;border-radius:15px}details{margin-top:12px}.eyebrow{font-size:14px;font-weight:700;color:#204df3;letter-spacing:.08em;margin-bottom:8px}hr{border:none;border-top:1px solid #e1e8f2;margin:24px 0}details textarea{margin:9px 0}#note:empty{display:none}
+@media(max-width:620px){main{padding:26px 16px 50px}.pair{grid-template-columns:1fr}header{font-size:23px}}
+</style></head>
+<body><main>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<defs>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#1928c6"/><stop offset="1" stop-color="#277bff"/></linearGradient>
+ <linearGradient id="r" x1=".2" y1="1" x2="1" y2="0"><stop stop-color="#903ad8"/><stop offset=".72" stop-color="#ff365c"/></linearGradient>
+</defs>
+<path d="M0 4h9c12 0 14 10 19 17L45 44h-9c-12 0-14-10-19-17z" fill="url(#b)"/>
+<path d="M48 4H38c-9 0-13 8-19 18 5-4 13 5 20-5zM0 44h10c9 0 13-8 19-18-5 4-13-5-20 5z" fill="url(#r)"/>
+</svg>
+ KIMIX <small>2027　/　운영 설정 v2.1</small></header>
+<h1>관리자 계정 만들기</h1>
+<p>처음 설치할 때 한 번만 설정하세요. 이후에는 <strong>kimix.kr/admin</strong>에서 로그인하고 내용을 게시하면 됩니다.</p>
+<p class="tip">이 파일을 내려받아 내 컴퓨터의 브라우저에서 열어 주세요. 비밀번호는 이 기기에서만 처리하며, 인터넷에 전송하지 않습니다.</p>
+<section><div class="eyebrow">01　/　ACCOUNT</div><h2>운영진 계정 등록</h2>
+<p>계정마다 서로 다른 비밀번호를 사용하세요. 여러 명이면 한 명씩 추가한 뒤 아래 설정값을 한 번만 복사합니다. 모든 계정에 게시 권한이 부여됩니다.</p>
+<form id="form" autocomplete="off">
+<label>아이디<input id="user" pattern="[a-z][a-z0-9_\-]{2,31}" required placeholder="영문 소문자로 시작하는 3~32자" maxlength="32" title="영문 소문자로 시작하고 영문 소문자, 숫자, 밑줄, 붙임표만 사용해 주세요."></label>
+<div class="pair"><label>비밀번호<input type="password" id="password" autocomplete="new-password" minlength="16" maxlength="160" required placeholder="16자 이상"></label>
+<label>비밀번호 확인<input type="password" id="again" autocomplete="new-password" minlength="16" maxlength="160" required placeholder="같은 비밀번호를 한 번 더 입력"></label></div>
+<div class="row"><button class="primary" id="add" type="submit">계정 추가</button><button type="button" id="clear">입력 지우기</button></div></form>
+<div id="names"></div>
+<details><summary>기존 계정 유지 및 비밀번호 변경</summary><p>기존 계정이 있다면 보관해 둔 설정값을 붙여넣고 불러오세요. 변경할 아이디로 다시 추가하면 해당 비밀번호만 교체됩니다. 새 설정값에 없는 계정은 적용 후 로그인할 수 없습니다.</p>
+<textarea id="before" aria-label="기존 계정 설정값" rows="3" spellcheck="false"></textarea><button id="load">기존 값 불러오기</button></details>
+<hr>
+<label>Vercel 환경 변수 <code>KIMIX_ADMIN_ACCOUNTS</code><textarea rows="4" readonly id="settings" spellcheck="false" placeholder="계정을 추가하면 복사할 값이 여기에 표시됩니다."></textarea></label>
+<div class="row" style="margin-top:12px"><button id="copy" disabled class="primary">설정값 복사</button></div>
+<p id="note" role="status" aria-live="polite"></p>
+<p class="tip">출력값은 비밀번호 검증용 해시입니다. 설정값도 비밀로 보관하세요. 팀 채팅이나 공개 저장소에 올리지 마세요. 이 창을 닫으면 목록이 사라집니다.</p></section>
+<section><div class="eyebrow">02　/　VERCEL</div><h2>kimix 팀의 기존 프로젝트에 연결</h2>
+<ol>
+<li>Vercel에서 <strong>kimix.kr</strong>이 연결된 프로젝트를 선택하세요. 현재 배포와 운영 중인 자료를 먼저 백업합니다.</li>
+<li>Storage 또는 Marketplace에서 <strong>Upstash Redis</strong>를 프로젝트에 연결하세요. 연결할 때 요금제와 사용 한도를 확인하세요.</li>
+<li>Settings → Environment Variables에 <code>KV_REST_API_URL</code>과 <code>KV_REST_API_TOKEN</code>이 있는지 확인하세요. <code>UPSTASH_REDIS_REST_URL</code>과 <code>UPSTASH_REDIS_REST_TOKEN</code> 조합도 지원합니다.</li>
+<li>이름이 <code>KIMIX_ADMIN_ACCOUNTS</code>인 민감한 환경 변수를 만들고 복사한 설정값 전체를 값 칸에 붙여넣으세요. 운영 계정은 Production에만 설정하세요. Preview 테스트에는 별도 계정과 별도 저장소를 권장합니다.</li>
+</ol></section>
+<section><div class="eyebrow">03　/　LAUNCH</div><h2>최초 1회 배포</h2>
+<p>배포용 ZIP을 풀고 <strong>vercel.json</strong>이 있는 폴더에서 터미널을 엽니다. Node.js가 설치된 PC에서 아래 명령을 한 줄씩 실행하세요. 기존 프로젝트에 연결하고 미리보기 주소에서 먼저 확인합니다.</p>
+<pre>npx vercel login
+npx vercel link --scope kimix
+npx vercel --scope kimix</pre>
+<p>운영 반영을 결정했을 때 다음 명령을 실행하세요.</p>
+<pre>npx vercel --prod --scope kimix</pre>
+<p class="tip">새 사이트의 관리자 주소는 <strong>https://kimix.kr/admin</strong>입니다. 기존 작업이 있으면 게시 기록·백업에서 JSON을 불러온 뒤 미리보기와 게시를 차례로 선택하세요. 일반적인 콘텐츠 수정에는 터미널이 필요 없습니다.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const users=new Map();
+const valid=/^[a-z][a-z0-9_-]{2,31}$/;
+const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');
+async function profile(password){
+ const salt=crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+ const h=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},key,256);
+ return hex(salt)+'.'+hex(h);
+}
+function message(v,bad=false){$('note').textContent=v;$('note').className=bad?'bad':''}
+function render(){
+ $('names').replaceChildren();$('settings').value=users.size?JSON.stringify(Object.fromEntries(users)):'';
+ $('copy').disabled=!users.size;
+ for(const name of users.keys()){
+  const button=document.createElement('button');button.type='button';button.textContent=name+'　×';button.title=name+' 삭제';
+  button.onclick=()=>{if(confirm(name+' 계정을 설정값에서 제외할까요?')){users.delete(name);render();message('목록에서 제외했습니다.')}};$('names').append(button);
+ }
+}
+$('clear').onclick=()=>{$('form').reset();message('입력란을 비웠습니다.')};
+$('load').onclick=()=>{
+ try{
+  const obj=JSON.parse($('before').value);
+  if(!obj||Array.isArray(obj)||!Object.keys(obj).length||Object.entries(obj).some(([n,v])=>!valid.test(n)||typeof v!=='string'||!/^[0-9a-f]{32}\.[0-9a-f]{64}$/.test(v)))throw Error();
+  if(users.size&&!confirm('목록을 불러온 설정으로 교체할까요?'))return;
+  users.clear();for(const [k,v] of Object.entries(obj))users.set(k,v);
+  $('before').value='';render();message('기존 계정을 불러왔습니다.');
+ }catch{message('설정값 전체를 확인해 주세요.',true)}
+};
+$('form').onsubmit=async ev=>{
+ ev.preventDefault();
+ const id=$('user').value,pw=$('password').value;
+ if(!valid.test(id)||pw.trim().length<16||pw.length>160){message('아이디 형식과 비밀번호 길이를 확인하세요.',true);return}
+ if(pw!==$('again').value){message('비밀번호가 일치하지 않습니다.',true);$('again').focus();return}
+ if(users.has(id)&&!confirm(id+' 계정의 비밀번호를 교체할까요?'))return;
+ $('add').disabled=true;
+ try{
+  users.set(id,await profile(pw));$('form').reset();render();message('현재 '+users.size+'개의 계정이 있습니다. 설정값을 복사해 Vercel에 저장하세요.');
+ }catch{message('파일을 컴퓨터에 내려받은 후 최신 Chrome 또는 Safari에서 열어 주세요.',true)}
+ finally{$('add').disabled=false}
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('settings').value);message('복사했습니다. Vercel의 환경 변수에 붙여넣으세요.')}
+ catch{$('settings').focus();$('settings').select();message('선택된 내용을 ⌘C 또는 Ctrl+C로 복사해 주세요.')}
+};
+</script></body></html>

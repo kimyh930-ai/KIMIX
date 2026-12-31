@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KIMIX 2027 · 사이트 관리 v2.1</title>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/admin.css"></head>
+<body>
+<section id="gate"><form id="login" method="post" action="/admin">
+<div class="logo"><img src="/mark.svg" alt="">KIMIX <b>2027</b></div>
+<h1>관리자 로그인</h1>
+<p id="notice" role="status">접속 권한을 확인하고 있습니다.</p>
+<fieldset hidden id="fields">
+<label class="field">아이디<input id="username" autocapitalize="none" autocomplete="username" required maxlength="32"></label>
+<label class="field">비밀번호<input type="password" id="password" autocomplete="current-password" required maxlength="160"></label>
+<button type="submit" class="main">로그인</button></fieldset>
+<div class="row"><a id="return" href="/">홈페이지로 돌아가기 ↗</a><small>v2.1</small></div></form></section>
+<div id="workspace" hidden>
+<header><div class="bound bar"><div class="logo"><img src="/mark.svg" alt="">KIMIX <b>사이트 관리</b><small>v2.1</small></div>
+<div class="tools commands"><span id="saveState" role="status"></span><button data-act="save">초안 저장</button><button data-act="preview">미리보기</button><button class="main" data-act="publish">게시</button></div></div>
+<div class="sub"><div class="bound row"><span id="identity"></span><div class="tools"><a href="/" target="_blank" rel="noopener">홈페이지 열기 ↗</a><button class="mini" data-act="logout">로그아웃</button></div></div></div></header>
+<div class="bound layout"><aside><nav id="nav"></nav><p id="last"></p><p>초안은 운영진만 볼 수 있습니다. 게시하면 모든 메뉴의 수정 사항이 함께 반영됩니다.</p><p>모든 시각은 한국 시간(KST)</p></aside>
+<main><div id="conflict" role="alert" hidden><b>다른 창에서 수정한 내용이 있습니다.</b><p>현재 작업을 백업한 뒤 최신 초안을 불러와 주세요.</p><div class="tools spaced"><button data-act="backup">JSON 백업</button><button data-act="reload">최신 초안 불러오기</button></div></div><div id="panel"></div></main></div>
+</div>
+<div id="feedback" role="status"></div>
+<dialog id="preview" aria-label="홈페이지 미리보기"><div class="row"><strong>사이트 미리보기</strong><div class="tools"><button data-act="wide" class="activeSize">데스크톱</button><button data-act="mobile">모바일</button><button data-act="close">닫기</button></div></div><iframe title="게시 전 미리보기" sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></dialog>
+<input type="file" id="csv" accept=".csv,text/csv" hidden><input type="file" id="import" accept=".json,.js" hidden><script defer src="/config.js"></script>
+<script defer src="/model.js"></script>
+<script defer src="/messages.js"></script>
+<script defer src="/defaults.js"></script>
+<script defer src="/admin.js"></script>
+</body></html>
